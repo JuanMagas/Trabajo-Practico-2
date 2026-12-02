@@ -10,12 +10,17 @@ import { UsuariosModule } from '../usuarios/usuarios.module.js';
 import { FileModule } from '../file/file.module.js';
 import { EstadisticasService } from './estadisticas.service.js';
 import { EstadisticasController } from './estadisticas.controller.js';
+import { Ingreso, IngresoSchema } from '../auth/entities/ingreso.entity.js';
+import { Visita, VisitaSchema } from '../usuarios/entities/visita.entity.js';
 
 @Module({
   imports: [
     MongooseModule.forFeature([
       { name: Publicacion.name, schema: PublicacionSchema },
       { name: Comentario.name, schema: ComentarioSchema },
+      // Solo para leer en las estadísticas (se escriben en el login y al ver un perfil)
+      { name: Ingreso.name, schema: IngresoSchema },
+      { name: Visita.name, schema: VisitaSchema },
     ]),
     UsuariosModule, // el SesionGuard necesita UsuariosService
     FileModule,

@@ -7,9 +7,10 @@ import { Sesion } from '../../servicios/sesion';
 import { mensajeDeError } from '../../utilidades/errores';
 import { AutoAlturaDirective } from '../../directivas/auto-altura.directive';
 import { AutofocoDirective } from '../../directivas/autofoco.directive';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [ReactiveFormsModule, TiempoRelativoPipe, AutoAlturaDirective, AutofocoDirective],
+  imports: [ReactiveFormsModule, TiempoRelativoPipe, AutoAlturaDirective, AutofocoDirective, RouterLink],
   selector: 'app-comentario',
   styleUrl: './comentario.css',
   templateUrl: './comentario.html',

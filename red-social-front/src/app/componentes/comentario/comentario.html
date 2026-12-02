@@ -1,6 +1,6 @@
 <div class="comentario">
   <div class="cabecera">
-    <span class="usuario">{{ comentario().autor.username }}</span>
+    <a class="usuario" [routerLink]="['/perfil', comentario().autor.username]">{{ comentario().autor.username }}</a>
     <span class="meta">
       {{ comentario().createdAt | tiempoRelativo }}
       @if (comentario().modificado) {

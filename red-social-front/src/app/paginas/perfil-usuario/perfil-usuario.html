@@ -1,0 +1,71 @@
+@if (cargando()) {
+  <app-spinner texto="Cargando perfil…" />
+} @else if (usuario(); as u) {
+  <div class="pagina">
+    <section class="perfil panel chaflan-panel">
+      @if (u.fotoPerfil) {
+        <img class="avatar" [src]="u.fotoPerfil" [alt]="'Foto de perfil de ' + u.nombre" />
+      } @else {
+        <span class="avatar iniciales" aria-hidden="true">{{ u | iniciales }}</span>
+      }
+
+      <div class="identidad">
+        <h1>{{ u.nombre }} {{ u.apellido }}</h1>
+        <p class="usuario">
+          &#64;{{ u.username }}
+          @if (u.perfil === 'administrador') {
+            <span class="etiqueta">Administrador</span>
+          }
+        </p>
+        @if (u.descripcion) {
+          <p class="descripcion">{{ u.descripcion }}</p>
+        }
+      </div>
+
+      <dl class="datos">
+        <div>
+          <dt>Edad</dt>
+          <dd>{{ u.fechaNacimiento | edad }}</dd>
+        </div>
+        <div>
+          <dt>En Clutch desde</dt>
+          <dd>{{ u.createdAt | date: 'MMMM yyyy' }}</dd>
+        </div>
+        <div>
+          <dt>Publicaciones</dt>
+          <dd>{{ total() }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="ultimas">
+      <h2>Últimas publicaciones de {{ u.nombre }}</h2>
+
+      @if (cargandoPublicaciones()) {
+        <app-spinner texto="Cargando publicaciones…" />
+      } @else if (publicaciones().length === 0) {
+        <div class="panel chaflan-panel vacio">
+          <p>{{ u.nombre }} todavía no publicó nada.</p>
+        </div>
+      } @else {
+        @for (publicacion of publicaciones(); track publicacion._id) {
+          <div class="bloque">
+            <!-- Si sos administrador, la tarjeta muestra el botón para dar de baja -->
+            <app-tarjeta-publicacion [publicacion]="publicacion" (eliminada)="cargarPublicaciones()" />
+            <div class="comentarios-bloque">
+              <app-lista-comentarios [publicacionId]="publicacion._id" [porPagina]="3" [permitirComentar]="false" />
+            </div>
+          </div>
+        }
+      }
+    </section>
+  </div>
+} @else {
+  <div class="pagina">
+    <div class="panel chaflan-panel vacio">
+      <h1>No encontramos este perfil</h1>
+      <p>{{ error() }}</p>
+      <a routerLink="/publicaciones" class="btn btn-primario chaflan">Volver a publicaciones</a>
+    </div>
+  </div>
+}

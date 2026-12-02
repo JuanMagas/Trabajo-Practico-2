@@ -1,0 +1,87 @@
+@if (usuario(); as u) {
+  <div class="pagina">
+    <a routerLink="/mi-perfil" class="volver">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6" />
+      </svg>
+      Volver a mi perfil
+    </a>
+
+    <form class="tarjeta panel chaflan-panel" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+      <div class="cabecera">
+        @if (previsualizacion() ?? u.fotoPerfil; as imagen) {
+          <img class="avatar" [src]="imagen" alt="Tu foto de perfil" />
+        } @else {
+          <span class="avatar iniciales" aria-hidden="true">{{ u | iniciales }}</span>
+        }
+        <div class="cabecera-texto">
+          <h1>Editar perfil</h1>
+          <p class="fijos">&#64;{{ u.username }} · {{ u.email }}</p>
+          <div class="subir">
+            <label for="foto" class="btn">{{ u.fotoPerfil || foto() ? 'Cambiar foto' : 'Subir foto' }}</label>
+            <input id="foto" type="file" accept="image/*" class="oculto" (change)="elegirFoto($event)" />
+            @if (errorFoto()) {
+              <span class="error">{{ errorFoto() }}</span>
+            } @else {
+              <span class="ayuda">JPG o PNG, hasta 4 MB.</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="grilla">
+        <div class="campo" [class.invalido]="error('nombre')">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" formControlName="nombre" autocomplete="given-name" />
+          @if (error('nombre'); as mensaje) {
+            <span class="error">{{ mensaje }}</span>
+          }
+        </div>
+
+        <div class="campo" [class.invalido]="error('apellido')">
+          <label for="apellido">Apellido</label>
+          <input id="apellido" type="text" formControlName="apellido" autocomplete="family-name" />
+          @if (error('apellido'); as mensaje) {
+            <span class="error">{{ mensaje }}</span>
+          }
+        </div>
+
+        <div class="campo" [class.invalido]="error('fechaNacimiento')">
+          <label for="fechaNacimiento">Fecha de nacimiento</label>
+          <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" />
+          @if (error('fechaNacimiento'); as mensaje) {
+            <span class="error">{{ mensaje }}</span>
+          }
+        </div>
+
+        <div class="campo completo" [class.invalido]="error('descripcion')">
+          <div class="fila-etiqueta">
+            <label for="descripcion">Descripción breve</label>
+            <span class="ayuda">{{ formulario.controls.descripcion.value?.length ?? 0 }} / 200</span>
+          </div>
+          <textarea id="descripcion" rows="3" formControlName="descripcion" appAutoAltura></textarea>
+          @if (error('descripcion'); as mensaje) {
+            <span class="error">{{ mensaje }}</span>
+          }
+        </div>
+      </div>
+
+      <div class="pie">
+        <a routerLink="/mi-perfil" class="btn">Cancelar</a>
+        <button type="submit" class="btn btn-primario chaflan" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <app-modal titulo="Perfil actualizado" [abierto]="guardado()" (cerrado)="volverAlPerfil()">
+    <p>Tus cambios ya se ven en tu perfil y en tus publicaciones.</p>
+    <button acciones type="button" class="btn btn-primario chaflan" (click)="volverAlPerfil()">Ver mi perfil</button>
+  </app-modal>
+
+  <app-modal titulo="No pudimos guardar los cambios" tipo="error" [abierto]="!!errorEnvio()" (cerrado)="errorEnvio.set(null)">
+    <p>{{ errorEnvio() }}</p>
+    <button acciones type="button" class="btn" (click)="errorEnvio.set(null)">Entendido</button>
+  </app-modal>
+}

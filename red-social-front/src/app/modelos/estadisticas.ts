@@ -13,3 +13,8 @@ export interface ComentariosPorPublicacion {
   titulo: string;
   cantidad: number;
 }
+
+// Sprint 5: mismas formas que las anteriores
+export type IngresosPorUsuario = PublicacionesPorUsuario; // { username, cantidad }
+export type VisitasPorPerfil = PublicacionesPorUsuario; // { username, cantidad }
+export type MeGustaPorDia = ComentariosPorDia; // { fecha, cantidad }

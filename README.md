@@ -15,6 +15,16 @@ Trabajo Práctico N.º 2 de Programación IV, Tecnicatura Universitaria en Progr
 - [Informe funcional](docs/INFORME-FUNCIONAL.md): qué hace la aplicación y cómo se usa.
 - [Informe técnico](docs/INFORME-TECNICO.md): arquitectura, API, modelo de datos y decisiones.
 
+## Qué incluye
+
+| Sprint | Funcionalidades |
+|---|---|
+| 1 | Registro con foto y validaciones, login por usuario o correo, contraseñas encriptadas |
+| 2 | Publicaciones con imagen, orden por fecha o me gusta, me gusta, baja lógica, Mi perfil |
+| 3 | Página de la publicación, comentarios con "Cargar más" y edición, JWT con aviso y extensión de sesión, pantalla de carga |
+| 4 | Administración de usuarios, baja de cualquier publicación, 3 estadísticas con rango de fechas, PWA, pipes y directivas propias |
+| 5 | Perfil de otros usuarios con registro de visitas, scroll infinito, 3 estadísticas de actividad (ingresos, visitas, me gusta por día), edición del perfil |
+
 ## Tecnologías
 
 | Capa | Tecnología |

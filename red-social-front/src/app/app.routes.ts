@@ -46,6 +46,16 @@ export const routes: Routes = [
         loadComponent: () => import('./paginas/mi-perfil/mi-perfil').then((m) => m.MiPerfil),
       },
       {
+        path: 'mi-perfil/editar',
+        title: 'Editar perfil | Clutch',
+        loadComponent: () => import('./paginas/editar-perfil/editar-perfil').then((m) => m.EditarPerfil),
+      },
+      {
+        path: 'perfil/:username',
+        title: 'Perfil | Clutch',
+        loadComponent: () => import('./paginas/perfil-usuario/perfil-usuario').then((m) => m.PerfilUsuario),
+      },
+      {
         path: 'dashboard/usuarios',
         canActivate: [adminGuard],
         title: 'Usuarios | Clutch',

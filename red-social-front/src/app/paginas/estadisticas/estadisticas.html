@@ -35,6 +35,7 @@
       <button type="button" class="btn" (click)="aplicar()">Reintentar</button>
     </div>
   } @else {
+    <h2 class="grupo">Contenido</h2>
     <div class="grilla">
       <section class="tarjeta panel chaflan-panel">
         <header>
@@ -102,6 +103,78 @@
           </details>
         } @else {
           <p class="sin-datos">Ninguna publicación recibió comentarios en este período.</p>
+        }
+      </section>
+    </div>
+
+    <h2 class="grupo">Actividad de los usuarios</h2>
+    <div class="grilla">
+      <section class="tarjeta panel chaflan-panel">
+        <header>
+          <h2>Ingresos por usuario</h2>
+          <p>{{ totalIngresos() }} inicios de sesión en el período</p>
+        </header>
+        @if (ingresos().length) {
+          <app-grafico [configuracion]="graficoIngresos()" descripcion="Gráfico de barras: ingresos por usuario" />
+          <details>
+            <summary>Ver datos</summary>
+            <table>
+              <thead><tr><th scope="col">Usuario</th><th scope="col">Ingresos</th></tr></thead>
+              <tbody>
+                @for (fila of ingresos(); track fila.username) {
+                  <tr><td>&#64;{{ fila.username }}</td><td>{{ fila.cantidad }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </details>
+        } @else {
+          <p class="sin-datos">Nadie inició sesión en este período.</p>
+        }
+      </section>
+
+      <section class="tarjeta panel chaflan-panel">
+        <header>
+          <h2>Visitas a cada perfil</h2>
+          <p>{{ totalVisitas() }} visitas de otros usuarios</p>
+        </header>
+        @if (visitas().length) {
+          <app-grafico [configuracion]="graficoVisitas()" descripcion="Gráfico de barras: visitas recibidas por perfil" />
+          <details>
+            <summary>Ver datos</summary>
+            <table>
+              <thead><tr><th scope="col">Perfil</th><th scope="col">Visitas</th></tr></thead>
+              <tbody>
+                @for (fila of visitas(); track fila.username) {
+                  <tr><td>&#64;{{ fila.username }}</td><td>{{ fila.cantidad }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </details>
+        } @else {
+          <p class="sin-datos">Nadie visitó perfiles en este período.</p>
+        }
+      </section>
+
+      <section class="tarjeta panel chaflan-panel ancha">
+        <header>
+          <h2>Me gusta por día</h2>
+          <p>{{ totalMeGusta() }} me gusta otorgados en el período</p>
+        </header>
+        @if (totalMeGusta()) {
+          <app-grafico [configuracion]="graficoMeGusta()" descripcion="Gráfico de líneas: me gusta otorgados por día" />
+          <details>
+            <summary>Ver datos</summary>
+            <table>
+              <thead><tr><th scope="col">Día</th><th scope="col">Me gusta</th></tr></thead>
+              <tbody>
+                @for (fila of meGustaDia(); track fila.fecha) {
+                  <tr><td>{{ fila.fecha }}</td><td>{{ fila.cantidad }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </details>
+        } @else {
+          <p class="sin-datos">No se dieron me gusta en este período.</p>
         }
       </section>
     </div>

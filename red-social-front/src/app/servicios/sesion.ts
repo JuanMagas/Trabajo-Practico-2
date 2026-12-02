@@ -3,7 +3,7 @@ import { Usuario } from '../modelos/usuario';
 
 const CLAVE_USUARIO = 'clutch-usuario';
 const CLAVE_TOKEN = 'clutch-token';
-const AVISO_ANTES_DE_VENCER = 5 * 60 * 1000; // 5 minutos
+const AVISO_ANTES_DE_VENCER = 30 * 1000; // 30 segundos
 
 @Service()
 export class Sesion {
@@ -13,7 +13,7 @@ export class Sesion {
   // true cuando ya se confirmó con el back que el token es válido
   validada = signal(false);
 
-  // true cuando faltan 5 minutos para que venza el token
+  // true cuando faltan 30 minutos para que venza el token
   avisoVencimiento = signal(false);
 
   // Mensaje para mostrar en el login cuando la sesión se cerró sola
@@ -58,7 +58,7 @@ export class Sesion {
     clearTimeout(this.temporizador);
   }
 
-  // El token dura 15 minutos: el aviso aparece 5 minutos antes de que venza.
+  // El token dura 60 segundos: el aviso aparece 30 segundos antes de que venza.
   // Se calcula con la fecha de vencimiento que trae el propio token,
   // así funciona igual si el usuario recarga la página.
   private programarAviso(token: string) {

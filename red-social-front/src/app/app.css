@@ -1,0 +1,19 @@
+/* Cubre toda la pantalla mientras se abre la web */
+.pantalla-carga {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--fondo);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.marca {
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 44px;
+  letter-spacing: 0.5px;
+}

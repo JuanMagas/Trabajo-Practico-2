@@ -8,11 +8,12 @@ import { PublicacionesApi } from '../../servicios/publicaciones';
 import { Sesion } from '../../servicios/sesion';
 import { mensajeDeError } from '../../utilidades/errores';
 import { InicialesPipe } from '../../pipes/iniciales.pipe';
+import { ScrollInfinitoDirective } from '../../directivas/scroll-infinito.directive';
 
-const POR_PAGINA = 10;
+const POR_TANDA = 10;
 
 @Component({
-  imports: [RouterLink, NuevaPublicacion, Spinner, TarjetaPublicacion, InicialesPipe],
+  imports: [RouterLink, NuevaPublicacion, Spinner, TarjetaPublicacion, InicialesPipe, ScrollInfinitoDirective],
   selector: 'app-publicaciones',
   styleUrl: './publicaciones.css',
   templateUrl: './publicaciones.html',
@@ -23,39 +24,59 @@ export class Publicaciones implements OnInit {
 
   publicaciones = signal<Publicacion[]>([]);
   total = signal(0);
-  pagina = signal(1);
   orden = signal<OrdenPublicaciones>('fecha');
   cargando = signal(true);
+  cargandoMas = signal(false);
   error = signal<string | null>(null);
+  errorMas = signal<string | null>(null);
 
-  totalPaginas = computed(() => Math.max(1, Math.ceil(this.total() / POR_PAGINA)));
+  // Quedan publicaciones por traer
+  hayMas = computed(() => this.publicaciones().length < this.total());
 
   ngOnInit() {
     this.cargar();
   }
 
+  // Primera tanda: reemplaza la lista (al entrar, al cambiar el orden o al publicar)
   cargar() {
     this.cargando.set(true);
     this.error.set(null);
-    this.api
-      .listar({ orden: this.orden(), offset: (this.pagina() - 1) * POR_PAGINA, limit: POR_PAGINA })
-      .subscribe({
-        next: ({ publicaciones, total }) => {
-          // Si se borró la última de una página, se vuelve a la anterior
-          if (publicaciones.length === 0 && this.pagina() > 1) {
-            this.pagina.update((p) => p - 1);
-            this.cargar();
-            return;
-          }
-          this.publicaciones.set(publicaciones);
-          this.total.set(total);
-          this.cargando.set(false);
-        },
-        error: (error) => {
-          this.error.set(mensajeDeError(error));
-          this.cargando.set(false);
-        },
-      });
+    this.errorMas.set(null);
+    this.api.listar({ orden: this.orden(), offset: 0, limit: POR_TANDA }).subscribe({
+      next: ({ publicaciones, total }) => {
+        this.publicaciones.set(publicaciones);
+        this.total.set(total);
+        this.cargando.set(false);
+      },
+      error: (error) => {
+        this.error.set(mensajeDeError(error));
+        this.cargando.set(false);
+      },
+    });
+  }
+
+  // Siguiente tanda: la dispara la directiva cuando el final de la lista entra en pantalla
+  cargarMas() {
+    if (this.cargando() || this.cargandoMas() || !this.hayMas()) {
+      return;
+    }
+    this.cargandoMas.set(true);
+    this.errorMas.set(null);
+    this.api.listar({ orden: this.orden(), offset: this.publicaciones().length, limit: POR_TANDA }).subscribe({
+      next: ({ publicaciones, total }) => {
+        // Se agregan al final, sin repetir alguna que ya esté (por si alguien publicó mientras tanto)
+        this.publicaciones.update((actuales) => {
+          const ids = new Set(actuales.map((p) => p._id));
+          return [...actuales, ...publicaciones.filter((p) => !ids.has(p._id))];
+        });
+        this.total.set(total);
+        this.cargandoMas.set(false);
+      },
+      error: (error) => {
+        this.errorMas.set(mensajeDeError(error));
+        this.cargandoMas.set(false);
+      },
+    });
   }
 
   cambiarOrden(orden: OrdenPublicaciones) {
@@ -63,24 +84,18 @@ export class Publicaciones implements OnInit {
       return;
     }
     this.orden.set(orden);
-    this.pagina.set(1);
     this.cargar();
-  }
-
-  irAPagina(pagina: number) {
-    this.pagina.set(pagina);
-    this.cargar();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // Una publicación nueva aparece primero solo en el orden por fecha
   alPublicar() {
     this.orden.set('fecha');
-    this.pagina.set(1);
     this.cargar();
   }
 
-  alEliminar() {
-    this.cargar();
+  // Se saca de la lista sin recargar, así no se pierde la posición del scroll
+  alEliminar(id: string) {
+    this.publicaciones.update((actuales) => actuales.filter((p) => p._id !== id));
+    this.total.update((t) => t - 1);
   }
 }

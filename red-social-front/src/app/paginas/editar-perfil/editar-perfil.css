@@ -1,0 +1,147 @@
+.pagina {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.volver {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.volver:hover {
+  color: var(--texto);
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.avatar {
+  width: 104px;
+  height: 104px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.iniciales {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primario);
+  color: var(--fondo);
+  font-weight: 700;
+  font-size: 36px;
+}
+
+.cabecera-texto {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cabecera-texto h1 {
+  font-size: 40px;
+}
+
+.fijos {
+  color: var(--texto-secundario);
+  font-size: 15px;
+}
+
+.subir {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.subir .btn {
+  height: 38px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.subir .ayuda {
+  font-size: 14px;
+  color: var(--texto-secundario);
+}
+
+.subir .error {
+  font-size: 14px;
+  color: var(--error);
+}
+
+/* El input real queda invisible: se usa el label como botón */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.subir:has(.oculto:focus-visible) .btn {
+  outline: 2px solid var(--secundario);
+  outline-offset: 2px;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px 24px;
+}
+
+.completo {
+  grid-column: 1 / -1;
+}
+
+.fila-etiqueta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pie {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.pie .btn {
+  height: 46px;
+  padding: 0 24px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.pie .btn-primario {
+  color: var(--fondo);
+  font-size: 18px;
+}
+
+@media (max-width: 600px) {
+  .pie {
+    flex-direction: column-reverse;
+  }
+
+  .pie .btn {
+    width: 100%;
+  }
+}

@@ -1,12 +1,15 @@
 <article class="tarjeta chaflan-panel">
   <header class="cabecera">
-    @if (publicacion().autor.fotoPerfil) {
-      <img class="avatar" [src]="publicacion().autor.fotoPerfil" alt="" />
-    } @else {
-      <span class="avatar iniciales" aria-hidden="true">{{ publicacion().autor | iniciales }}</span>
-    }
+    <!-- La foto y el nombre llevan al perfil del autor -->
+    <a class="enlace-avatar" [routerLink]="['/perfil', publicacion().autor.username]" [attr.aria-label]="'Perfil de ' + publicacion().autor.nombre">
+      @if (publicacion().autor.fotoPerfil) {
+        <img class="avatar" [src]="publicacion().autor.fotoPerfil" alt="" />
+      } @else {
+        <span class="avatar iniciales" aria-hidden="true">{{ publicacion().autor | iniciales }}</span>
+      }
+    </a>
     <div class="autor">
-      <span class="nombre">{{ publicacion().autor.nombre }} {{ publicacion().autor.apellido }}</span>
+      <a class="nombre" [routerLink]="['/perfil', publicacion().autor.username]">{{ publicacion().autor.nombre }} {{ publicacion().autor.apellido }}</a>
       <span class="meta">&#64;{{ publicacion().autor.username }}, {{ publicacion().createdAt | tiempoRelativo }}</span>
     </div>
     @if (puedeEliminar()) {

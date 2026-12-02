@@ -11,7 +11,7 @@ import { Directive, inject, input, Renderer2, signal } from '@angular/core';
   },
 })
 export class MostrarClaveDirective {
-  // El input de contraseña que este botón controla
+  // input de contraseña del botón
   appMostrarClave = input.required<HTMLInputElement>();
 
   visible = signal(false);

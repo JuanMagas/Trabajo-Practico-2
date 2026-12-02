@@ -36,6 +36,17 @@
 .nombre {
   font-weight: 600;
   font-size: 15px;
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.nombre:hover {
+  text-decoration: underline;
+}
+
+.enlace-avatar {
+  display: flex;
+  border-radius: 50%;
 }
 
 .meta {
@@ -140,4 +151,22 @@
 .btn-me-gusta:disabled {
   opacity: 0.7;
   cursor: wait;
+}
+
+.btn-comentarios {
+  height: 38px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--borde);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-comentarios:hover {
+  color: var(--texto);
+  border-color: var(--borde-fuerte);
 }

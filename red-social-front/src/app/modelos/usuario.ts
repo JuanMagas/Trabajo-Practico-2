@@ -16,3 +16,6 @@ export interface RespuestaAuth {
   usuario: Usuario;
   token: string;
 }
+
+// Lo que se ve del perfil de otro usuario (sin correo ni estado de la cuenta)
+export type PerfilPublico = Omit<Usuario, 'email' | 'activo'>;
