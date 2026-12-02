@@ -77,17 +77,6 @@ npx ng serve             # http://localhost:4200
 
 El front usa `http://localhost:3000` en desarrollo y la URL de Vercel en producción (`src/environments`).
 
-## Datos de prueba
-
-Crea 6 usuarios, 14 publicaciones de CS2 (9 con imagen), comentarios y me gusta, con fechas repartidas en los últimos 21 días:
-
-```bash
-cd red-social-back
-node --env-file=.env scripts/datos-prueba/cargar-datos.mjs http://localhost:3000
-```
-
-Contraseña de todos los usuarios de prueba: `Clutch2026`.
-
 ## Deploy
 
 | | Cómo |
